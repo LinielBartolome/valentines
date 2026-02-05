@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine’s Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Sacramento&family=Dancing+Script&display=swap" rel="stylesheet">
+<link rel="icon" href="envelope.ico" type="image/x-icon">
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  margin:0;
+  background:linear-gradient(135deg,#ffd6e8,#ffeef6);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.card{
+  width:520px;
+  background:#fff;
+  border-radius:20px;
+  padding:25px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,0.1);
+  display:none;
+}
+
+.card.active{display:block;}
+
+img{
+  max-width:240px;
+  border-radius:15px;
+}
+
+/* img.card1 {
+  width: 300px;
+  height: auto;
+  margin-bottom: 15px;
+  border-radius: 15px;
+  border: 2px solid #ff5fa2;
+  transition: transform 0.3s, box-shadow 0.3s;
+} */
+
+h1,h2{
+  font-family: 'Sacramento', cursive;
+  color:#f52a7f;
+  font-size: 3rem;
+  margin: 0;
+}
+
+h3.card4{
+  font-family: 'Sacramento', cursive;
+  color:#f52a7f;
+  font-size: 3rem;
+}
+
+h4{
+  font-family: 'Sacramento', cursive;
+  color:#f52a7f; 
+  font-size: 3rem;
+  margin: 0;
+}
+
+p.kaomoji2{
+  font-family: 'Satoshi', sans-serif;
+  color:#f52a7f; 
+  font-size: 2rem;
+  margin-top: 0;
+}
+
+p.card1{
+  font-family: 'Satoshi', sans-serif;
+  font-size:0.9rem;
+  color:#f52a7f; 
+}
+
+p.card2{
+  font-family: 'Sacramento', cursive;
+  color:#f52a7f; 
+  font-size: 2rem;
+  margin: 0;
+}
+
+p.card3{
+  font-family: 'Satoshi', sans-serif;
+  color:#f52a7f; 
+  font-size: 2rem;
+}
+
+p.card4{
+  font-family: 'Sacramento', cursive;
+  color:#f52a7f; 
+  font-size: 2rem;
+}
+
+p.card5{
+  font-family: 'Satoshi', sans-serif;
+  color:#f52a7f; 
+  font-size: 2rem;
+}
+
+p.details{
+  font-family: 'Satoshi', sans-serif;
+  color:#f52a7f; 
+  font-size: 1.5rem;
+}
+
+#brokenMsg{
+  font-family: 'Satoshi', sans-serif;
+  color:#f52a7f; 
+  font-size: 1rem;
+}
+
+button{
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:#f52a7f;
+  color:#fff;
+  cursor:pointer;
+  margin:8px;
+}
+
+button.btn-no{
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:#4fd76f;
+  color:#fff;
+  cursor:pointer;
+  margin:8px;
+}
+
+button:hover{opacity:0.85;}
+
+.btn-row{
+  display:flex;
+  justify-content:center;
+}
+
+#noBtn{
+  position:relative;
+}
+
+.greyed{
+  background:#aaa !important;
+  cursor:not-allowed;
+}
+
+.heart{
+  position:fixed;
+  top:-10px;
+  color:pink;
+  font-size:20px;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh);}
+}
+</style>
+</head>
+<body>
+
+<!-- CARD 1 -->
+<div class="card active" id="card1">
+  <img class="card1" src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3bnRyZXJ0NGd3aHowcTIzZDBpYWNid2YzYWF5eWlveXpwem43Z21ydCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/1x0Te26OsnrRw7rlo2/giphy.gif">
+  <h1>Happy Valentine's Day,</h1>
+  <h4>Ayitot!</h4>
+  <p class="card1">Click the next button (๑ > ᴗ < ๑)</p>
+  <button onclick="showCard(2)">Next</button>
+</div>
+
+<!-- CARD 2 -->
+<div class="card" id="card2">
+  <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYjBrMDBpdnA1MXgwYmp4bTczMGtycmhrMmFmZzk5M3M0cWp2Z2E2eiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/mcWRPJaO1s6rbiAejV/giphy.gif">
+  <h4 class="card2">Do you want to open it?</h4>
+  <p class="kaomoji2">(˶ᵔ ᵕ ᵔ˶)</p>
+  <div class="btn-row">
+    <button onclick="showCard(4)">Open It</button>
+    <button onclick="showCard(3)" class="btn-no">No Thanks</button>
+  </div>
+</div>
+
+<!-- CARD 3 (CRYING) -->
+<div class="card" id="card3">
+  <img src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3dzdjNHlvYXRqejA5M2ozdDQxc3U1NnpqaHM0bDk0Y3hjMnZ4aTJkYiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/0wcFRYmtDYYqs2Szl9/giphy.gif">
+  <p class="card3">Awh... Let's try again. Pleaseee? (╥﹏╥)</p>
+  <button onclick="showCard(2)">Again?</button>
+</div>
+
+<!-- CARD 4 -->
+<div class="card" id="card4">
+  <img src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3eTE2eDNwZGZxcDAwODMzdXdiYW11cWJuajdyOTJ0Ym5hbmdoNzM3aiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/901mxGLGQN2PyCQpoc/giphy.gif">
+  <h3 class="card4">Will you be my Valentine?</h3>
+  <div class="btn-row">
+    <button onclick="showCard(5)">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+  <p id="brokenMsg"></p>
+</div>
+
+<!-- CARD 5 -->
+<div class="card" id="card5">
+  <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExdTdmZTBidHdzZHVubXptNDB0aDVxZDZvYzV3eW40NXlwamdrbTJnbiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/xOvhMKk3EyS1LKQtkK/giphy.gif">
+  <p class="card5">Yaaay!! I knew you'd say YES ٩(^ᗜ^ )و ´-</p>
+  <p class="details"><strong>Details</strong></p>
+  <p class="details"><strong>Date: February 14, 2026</strong></p>
+  <p class="details"><strong>Time: 10:00 AM</strong></p>
+  <button onclick="showCard(1); resetNoBtn();">Return</button>
+</div>
+
+<script>
+function showCard(num){
+  document.querySelectorAll('.card').forEach(c=>c.classList.remove('active'));
+  document.getElementById('card'+num).classList.add('active');
+}
+
+// Moving NO button logic (CLICKABLE)
+let moveCount=0;
+const noBtn=document.getElementById('noBtn');
+const brokenMsg=document.getElementById('brokenMsg');
+
+noBtn.addEventListener('click',()=>{
+  if(moveCount<5){
+    const x=Math.random()*160-80;
+    const y=Math.random()*160-80;
+    noBtn.style.transform=`translate(${x}px,${y}px)`;
+    moveCount++;
+  }
+  else{
+    noBtn.classList.add('greyed');
+    noBtn.disabled=true;
+    brokenMsg.innerText="You broke the button (๑ > ᴗ < ๑)";
+  }
+});
+
+function resetNoBtn(){
+  moveCount=0;
+  noBtn.disabled=false;
+  noBtn.classList.remove('greyed');
+  noBtn.style.transform="translate(0,0)";
+  brokenMsg.innerText="";
+}
+
+setInterval(()=>{
+ const heart=document.createElement("div");
+ heart.className="heart";
+ heart.innerHTML="❤";
+ heart.style.left=Math.random()*100+"vw";
+ heart.style.animationDuration=(3+Math.random()*5)+"s";
+ document.body.appendChild(heart);
+ setTimeout(()=>heart.remove(),8000);
+},300);
+</script>
+
+</body>
+</html>
